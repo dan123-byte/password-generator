@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>Password Generator</h1>
+        <p>Create a strong and secure password.</p>
+
+        <div class="password-box">
+            <input
+                type="text"
+                id="password"
+                readonly
+                placeholder="Your password will appear here"
+            >
+
+            <button id="copyBtn">Copy</button>
+        </div>
+
+        <div class="length-container">
+            <label>
+                Password Length:
+                <span id="lengthValue">16</span>
+            </label>
+
+            <input
+                type="range"
+                id="length"
+                min="8"
+                max="32"
+                value="16"
+            >
+        </div>
+
+        <div class="options">
+            <label>
+                <input type="checkbox" id="uppercase" checked>
+                Uppercase (A-Z)
+            </label>
+
+            <label>
+                <input type="checkbox" id="lowercase" checked>
+                Lowercase (a-z)
+            </label>
+
+            <label>
+                <input type="checkbox" id="numbers" checked>
+                Numbers (0-9)
+            </label>
+
+            <label>
+                <input type="checkbox" id="symbols" checked>
+                Symbols (!@#$%)
+            </label>
+        </div>
+
+        <div class="strength">
+            <p>
+                Password Strength:
+                <span id="strengthText">-</span>
+            </p>
+        </div>
+
+        <button id="generateBtn">Generate Password</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script type="module" src="/src/script.js"></script>
+
+</body>
+</html>
