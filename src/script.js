@@ -11,6 +11,8 @@ const copyBtn = document.getElementById("copyBtn");
 const message = document.getElementById("message");
 const strengthText = document.getElementById("strengthText");
 
+const togglePassword = document.getElementById("togglePassword");
+
 lengthInput.addEventListener("input", () => {
     lengthValue.textContent = lengthInput.value;
 });
@@ -144,3 +146,15 @@ copyBtn.addEventListener("click", async () => {
 });
 
 generateBtn.addEventListener("click", generatePassword);
+
+togglePassword.addEventListener("click", () => {
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Hide";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Show";
+    }
+
+});
