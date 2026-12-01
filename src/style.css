@@ -221,8 +221,8 @@ button:hover {
 }
 
 #strengthText {
-    color: var(--orange);
-    font-weight: 700;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
 /* Generate Button */

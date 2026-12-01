@@ -118,10 +118,13 @@ function checkStrength(password) {
 
     if (score <= 2) {
         strengthText.textContent = "Weak";
+        strengthText.style.color = "#ef4444";
     } else if (score <= 4) {
         strengthText.textContent = "Medium";
+        strengthText.style.color = "#f59e0b";
     } else {
         strengthText.textContent = "Strong";
+        strengthText.style.color = "#22c55e";
     }
 }
 
