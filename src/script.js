@@ -15,9 +15,28 @@ const togglePassword = document.getElementById("togglePassword");
 
 const strengthProgress = document.getElementById("strengthProgress");
 
+const themeToggle = document.getElementById("themeToggle");
+const themeText = document.getElementById("themeText");
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-theme");
+    themeToggle.textContent = "🌙";
+    themeText.textContent = "Light Mode";
+} else {
+    themeToggle.textContent = "☀️";
+    themeText.textContent = "Dark Mode";
+}
+
 lengthInput.addEventListener("input", () => {
     lengthValue.textContent = lengthInput.value;
 });
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+}
 
 function generatePassword() {
 
@@ -54,12 +73,12 @@ function generatePassword() {
     }
 
     if (selectedSets.length === 0) {
-        message.textContent = "Please select at least one option.";
+        showMessage("⚠️ Please select at least one option.", "error");
         return;
     }
 
     if (length < selectedSets.length) {
-        message.textContent = "Password length is too short for the selected options.";
+        showMessage("⚠️ Password length is too short for the selected options.", "error");
         return;
     }
 
@@ -75,7 +94,7 @@ function generatePassword() {
 
     passwordInput.value = password;
 
-    message.textContent = "Password generated successfully!";
+    showMessage("✓ Password generated successfully.", "success");
 
     checkStrength(password);
 }
@@ -150,15 +169,15 @@ function checkStrength(password) {
 copyBtn.addEventListener("click", async () => {
 
     if (!passwordInput.value) {
-        message.textContent = "Generate a password first.";
+        showMessage("⚠️ Generate a password first.", "error");
         return;
     }
 
     try {
         await navigator.clipboard.writeText(passwordInput.value);
-        message.textContent = "Password copied!";
+        showMessage("✓ Password copied.", "success");
     } catch {
-        message.textContent = "Unable to copy password.";
+        showMessage("⚠️ Unable to copy password.", "error");
     }
 });
 
@@ -172,6 +191,27 @@ togglePassword.addEventListener("click", () => {
     } else {
         passwordInput.type = "password";
         togglePassword.textContent = "Show";
+    }
+
+});
+
+themeToggle.addEventListener("click", () => {
+
+    document.body.classList.toggle("light-theme");
+
+    const isLight = document.body.classList.contains("light-theme");
+
+    if (isLight) {
+        themeToggle.textContent = "🌙";
+        themeText.textContent = "Light Mode";
+
+        localStorage.setItem("theme", "light");
+
+    } else {
+        themeToggle.textContent = "☀️";
+        themeText.textContent = "Dark Mode";
+
+        localStorage.setItem("theme", "dark");
     }
 
 });

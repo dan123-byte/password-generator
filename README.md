@@ -95,4 +95,3 @@ Generated passwords are not stored in a database or browser storage.
 - [ ] Password generation history
 - [ ] Additional password customization options
 - [ ] Download generated passwords as a text file
-- [ ] Light and dark themes
