@@ -7,16 +7,21 @@ const lengthValue = document.getElementById("lengthValue");
 
 const generateBtn = document.getElementById("generateBtn");
 const copyBtn = document.getElementById("copyBtn");
+const downloadBtn = document.getElementById("downloadBtn");
 
 const message = document.getElementById("message");
 const strengthText = document.getElementById("strengthText");
+const strengthProgress = document.getElementById("strengthProgress");
 
 const togglePassword = document.getElementById("togglePassword");
 
-const strengthProgress = document.getElementById("strengthProgress");
-
 const themeToggle = document.getElementById("themeToggle");
 const themeText = document.getElementById("themeText");
+
+const uppercaseInput = document.getElementById("uppercase");
+const lowercaseInput = document.getElementById("lowercase");
+const numbersInput = document.getElementById("numbers");
+const symbolsInput = document.getElementById("symbols");
 
 const savedTheme = localStorage.getItem("theme");
 
@@ -52,22 +57,22 @@ function generatePassword() {
 
     const selectedSets = [];
 
-    if (document.getElementById("uppercase").checked) {
+    if (uppercaseInput.checked) {
         characters += uppercase;
         selectedSets.push(uppercase);
     }
 
-    if (document.getElementById("lowercase").checked) {
+    if (lowercaseInput.checked) {
         characters += lowercase;
         selectedSets.push(lowercase);
     }
 
-    if (document.getElementById("numbers").checked) {
+    if (numbersInput.checked) {
         characters += numbers;
         selectedSets.push(numbers);
     }
 
-    if (document.getElementById("symbols").checked) {
+    if (symbolsInput.checked) {
         characters += symbols;
         selectedSets.push(symbols);
     }
@@ -100,6 +105,7 @@ function generatePassword() {
 }
 
 function randomIndex(max) {
+
     const values = new Uint32Array(1);
     const limit = Math.floor(4294967296 / max) * max;
 
@@ -174,10 +180,15 @@ copyBtn.addEventListener("click", async () => {
     }
 
     try {
+
         await navigator.clipboard.writeText(passwordInput.value);
-        showMessage("✓ Password copied.", "success");
+
+        showMessage("✓ Password copied successfully.", "success");
+
     } catch {
+
         showMessage("⚠️ Unable to copy password.", "error");
+
     }
 });
 
@@ -186,11 +197,15 @@ generateBtn.addEventListener("click", generatePassword);
 togglePassword.addEventListener("click", () => {
 
     if (passwordInput.type === "password") {
+
         passwordInput.type = "text";
         togglePassword.textContent = "Hide";
+
     } else {
+
         passwordInput.type = "password";
         togglePassword.textContent = "Show";
+
     }
 
 });
@@ -202,16 +217,53 @@ themeToggle.addEventListener("click", () => {
     const isLight = document.body.classList.contains("light-theme");
 
     if (isLight) {
+
         themeToggle.textContent = "🌙";
         themeText.textContent = "Light Mode";
 
         localStorage.setItem("theme", "light");
 
     } else {
+
         themeToggle.textContent = "☀️";
         themeText.textContent = "Dark Mode";
 
         localStorage.setItem("theme", "dark");
+
     }
+
+});
+
+downloadBtn.addEventListener("click", () => {
+
+    const password = passwordInput.value;
+
+    if (!password) {
+        showMessage("⚠️ Generate a password first.", "error");
+        return;
+    }
+
+    const content = `Generated Password:\n${password}`;
+
+    const blob = new Blob([content], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "generated-password.txt";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 1000);
+
+    showMessage("✓ Password downloaded successfully.", "success");
 
 });
