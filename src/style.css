@@ -30,6 +30,16 @@ body {
             rgba(249, 115, 22, 0.12),
             transparent 45%
         ),
+        radial-gradient(
+            circle at 12% 70%,
+            rgba(59, 130, 246, 0.09),
+            transparent 22%
+        ),
+        radial-gradient(
+            circle at 88% 30%,
+            rgba(249, 115, 22, 0.07),
+            transparent 20%
+        ),
         var(--bg-primary);
 
     color: var(--text-primary);
@@ -41,11 +51,62 @@ body {
     justify-content: center;
 
     padding: 15px 25px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background Geometric Shapes */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Large Circle - Top Left */
+
+body::before {
+    width: 280px;
+    height: 280px;
+
+    top: -100px;
+    left: -90px;
+
+    border: 1px solid rgba(249, 115, 22, 0.18);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 35px rgba(249, 115, 22, 0.025),
+        0 0 0 75px rgba(249, 115, 22, 0.02);
+}
+
+/* Diamond - Bottom Right */
+
+body::after {
+    width: 220px;
+    height: 220px;
+
+    bottom: -100px;
+    right: -60px;
+
+    border: 1px solid rgba(249, 115, 22, 0.18);
+
+    transform: rotate(45deg);
+
+    box-shadow:
+        0 0 0 35px rgba(249, 115, 22, 0.025),
+        0 0 0 75px rgba(249, 115, 22, 0.015);
 }
 
 /* Main Container */
 
 .container {
+    position: relative;
+    z-index: 1;
+
     width: 100%;
     max-width: 900px;
 
@@ -105,6 +166,7 @@ h1 {
     font-weight: 600;
 
     outline: none;
+    transition: border 0.2s ease;
 }
 
 .password-box input:focus {
@@ -140,6 +202,10 @@ button {
 button:hover {
     background: var(--orange-hover);
     transform: translateY(-1px);
+}
+
+button:active {
+    transform: translateY(0);
 }
 
 #togglePassword,
@@ -261,6 +327,29 @@ button:hover {
     transition: color 0.3s ease;
 }
 
+.strength-bar {
+    width: 100%;
+    height: 7px;
+
+    background: #26354d;
+    border-radius: 10px;
+
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#strengthProgress {
+    width: 0%;
+    height: 100%;
+
+    background: #64748b;
+    border-radius: 10px;
+
+    transition:
+        width 0.4s ease,
+        background 0.4s ease;
+}
+
 /* Generate Button */
 
 #generateBtn {
@@ -295,6 +384,14 @@ button:hover {
     font-weight: 500;
 
     min-height: 13px;
+}
+
+/* Focus Accessibility */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
 }
 
 /* Responsive */

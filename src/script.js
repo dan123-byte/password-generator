@@ -13,6 +13,8 @@ const strengthText = document.getElementById("strengthText");
 
 const togglePassword = document.getElementById("togglePassword");
 
+const strengthProgress = document.getElementById("strengthProgress");
+
 lengthInput.addEventListener("input", () => {
     lengthValue.textContent = lengthInput.value;
 });
@@ -119,14 +121,29 @@ function checkStrength(password) {
     if (/[^A-Za-z0-9]/.test(password)) score++;
 
     if (score <= 2) {
+
         strengthText.textContent = "Weak";
         strengthText.style.color = "#ef4444";
+
+        strengthProgress.style.width = "33%";
+        strengthProgress.style.background = "#ef4444";
+
     } else if (score <= 4) {
+
         strengthText.textContent = "Medium";
         strengthText.style.color = "#f59e0b";
+
+        strengthProgress.style.width = "66%";
+        strengthProgress.style.background = "#f59e0b";
+
     } else {
+
         strengthText.textContent = "Strong";
         strengthText.style.color = "#22c55e";
+
+        strengthProgress.style.width = "100%";
+        strengthProgress.style.background = "#22c55e";
+
     }
 }
 

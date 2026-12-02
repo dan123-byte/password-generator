@@ -93,8 +93,6 @@ Generated passwords are not stored in a database or browser storage.
 ## Future Improvements
 
 - [ ] Password generation history
-- [ ] Show/hide password functionality
-- [ ] Password strength progress bar
 - [ ] Additional password customization options
 - [ ] Download generated passwords as a text file
 - [ ] Light and dark themes
