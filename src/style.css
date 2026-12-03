@@ -542,6 +542,232 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
+.history-btn {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--button-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-primary);
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.history-btn:hover {
+    border-color: var(--orange);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.history-header p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.back-btn {
+    padding: 10px 14px;
+
+    background: var(--button-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-primary);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange);
+}
+
+.history-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 16px;
+    margin-bottom: 18px;
+}
+
+.history-summary span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.history-summary h2 {
+    color: var(--orange);
+    font-size: 25px;
+    margin-top: 5px;
+}
+
+#clearHistoryBtn {
+    background: rgba(239, 68, 68, 0.12);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+#clearHistoryBtn:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.history-search {
+    margin-bottom: 18px;
+}
+
+.history-search input {
+    width: 100%;
+    padding: 12px 15px;
+
+    background: var(--bg-input);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+
+    outline: none;
+}
+
+.history-search input:focus {
+    border-color: var(--orange);
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px;
+
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    margin-bottom: 10px;
+
+    transition: 0.2s ease;
+}
+
+.history-item:hover {
+    border-color: var(--orange);
+}
+
+.history-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.history-password {
+    color: var(--text-primary);
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.history-date {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+.history-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.history-actions button {
+    padding: 8px 11px;
+    background: var(--button-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+}
+
+.history-actions button:hover {
+    border-color: var(--orange);
+}
+
+.history-actions .delete-history-btn:hover {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: white;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 45px 15px;
+
+    background: var(--bg-input);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+}
+
+.empty-history span {
+    font-size: 35px;
+}
+
+.empty-history h3 {
+    color: var(--text-primary);
+    margin: 12px 0 7px;
+    font-size: 16px;
+}
+
+.empty-history p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .history-header {
+        align-items: flex-start;
+    }
+
+    .history-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-actions {
+        width: 100%;
+    }
+
+    .history-actions button {
+        flex: 1;
+    }
+}
+
 @media (max-width: 700px) {
     body {
         padding: 15px;

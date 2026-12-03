@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password History</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="theme-container">
+            <span id="themeText">Dark Mode</span>
+            <button id="themeToggle" type="button">
+                ☀️
+            </button>
+        </div>
+
+        <div class="history-header">
+            <div>
+                <h1>Password History</h1>
+                <p>View and manage your previously generated passwords.</p>
+            </div>
+
+            <a href="index.html" class="back-btn">
+                ← Generator
+            </a>
+        </div>
+
+        <div class="history-summary">
+            <div>
+                <span>Total Passwords</span>
+                <h2 id="historyCount">0</h2>
+            </div>
+
+            <button id="clearHistoryBtn" type="button">
+                Clear All
+            </button>
+        </div>
+
+        <div class="history-search">
+            <input
+                type="text"
+                id="searchHistory"
+                placeholder="Search password history..."
+                autocomplete="off"
+            >
+        </div>
+
+        <div id="historyContainer">
+            <div class="empty-history">
+                <span>🕒</span>
+                <h3>No Password History</h3>
+                <p>Your generated passwords will appear here.</p>
+            </div>
+        </div>
+        <p id="message"></p>
+    </div>
+
+    <script type="module" src="/src/history.js"></script>
+
+</body>
+</html>

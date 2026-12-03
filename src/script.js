@@ -43,6 +43,27 @@ function showMessage(text, type) {
     message.className = type;
 }
 
+function savePasswordToHistory(password) {
+
+    let passwordHistory = JSON.parse(
+        localStorage.getItem("passwordHistory")
+    ) || [];
+
+    const newEntry = {
+        id: crypto.randomUUID(),
+        password: password,
+        date: new Date().toLocaleString()
+    };
+
+    passwordHistory.unshift(newEntry);
+
+    localStorage.setItem(
+        "passwordHistory",
+        JSON.stringify(passwordHistory)
+    );
+
+}
+
 function generatePassword() {
 
     const length = Number(lengthInput.value);
@@ -102,6 +123,8 @@ function generatePassword() {
     showMessage("✓ Password generated successfully.", "success");
 
     checkStrength(password);
+
+    savePasswordToHistory(password);
 }
 
 function randomIndex(max) {
