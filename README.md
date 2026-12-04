@@ -89,7 +89,3 @@ password-generator/
 The application uses JavaScript's `crypto.getRandomValues()` API instead of `Math.random()` to generate cryptographically secure random values.
 
 Generated passwords are not stored in a database or browser storage.
-
-## Future Improvements
-
-- [ ] Password generation history
